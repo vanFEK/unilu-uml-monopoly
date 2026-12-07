@@ -1,7 +1,7 @@
 # Monopoly – Modelling with UML project
 
 Java implementation of the board game Monopoly, built from our UML design
-(class, use case, sequence, activity and state machine diagrams).
+(class, use case, sequence and activity diagrams).
 
 **Team:** Ivan Zheba (026045730A), Nolan Lutz-Sbaragli (0256006216),
 Marwane TEMSAMANI (0232496737), Jérémy Moreira (02538748301)
