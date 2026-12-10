@@ -33,7 +33,7 @@ public class ConsoleIO {
         this.out.flush();
 
         if (!this.scanner.hasNextLine()) {
-            return "";
+            throw new InputClosedException();
         }
 
         return this.scanner.nextLine().trim();

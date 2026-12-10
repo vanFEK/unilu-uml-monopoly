@@ -8,6 +8,7 @@ import java.util.Random;
 import lu.uni.modelling.monopoly.cli.ConsoleController;
 import lu.uni.modelling.monopoly.cli.ConsoleIO;
 import lu.uni.modelling.monopoly.cli.ConsoleView;
+import lu.uni.modelling.monopoly.cli.InputClosedException;
 import lu.uni.modelling.monopoly.control.BotController;
 import lu.uni.modelling.monopoly.control.PlayerController;
 import lu.uni.modelling.monopoly.game.Dice;
@@ -27,6 +28,7 @@ public final class Main {
     private static final String OPTION_PLAYERS = "--players";
     private static final String BOT_SUFFIX = "bot";
     private static final long DEFAULT_BOT_DELAY = 700;
+    private static final String INPUT_CLOSED = "The input was closed, the game stops.";
 
     private Main() {
     }
@@ -52,14 +54,19 @@ public final class Main {
 
         io.println(BANNER);
 
-        if (options.players.isEmpty()) {
-            setUpInteractively(game, io);
-        } else {
-            setUpFromOptions(game, io, options.players);
-        }
+        try {
+            if (options.players.isEmpty()) {
+                setUpInteractively(game, io);
+            } else {
+                setUpFromOptions(game, io, options.players);
+            }
 
-        game.start();
-        game.play();
+            game.start();
+            game.play();
+        } catch (InputClosedException exception) {
+            io.println("");
+            io.println(INPUT_CLOSED);
+        }
     }
 
     private static void setUpInteractively(MonopolyGame game, ConsoleIO io) {
